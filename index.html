@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MASS — Gravitational Sandbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="space"></canvas>
+
+  <!-- Top-left Brand & Preset Switcher -->
+  <header class="hud-panel top-left">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>MASS</h1>
+      </div>
+      <span class="subtitle">N-Body Gravitational Sandbox</span>
+    </div>
+
+    <div class="control-group">
+      <label for="preset-select">Preset Universe</label>
+      <div class="preset-row">
+        <select id="preset-select"></select>
+        <button id="btn-reset" class="icon-btn" title="Reset preset (R)">Reset</button>
+      </div>
+      <p id="preset-desc" class="hint-text"></p>
+    </div>
+
+    <div class="control-group">
+      <label>Spawn Mass</label>
+      <div class="brush-grid" id="brush-grid">
+        <button class="brush-btn" data-mass="0.4" data-color="#9aa5b4">Asteroid</button>
+        <button class="brush-btn active" data-mass="12" data-color="#59b5f8">Planet</button>
+        <button class="brush-btn" data-mass="90" data-color="#e39d5c">Giant</button>
+        <button class="brush-btn" data-mass="1400" data-color="#ffd97d">Star</button>
+        <button class="brush-btn" data-mass="5000" data-color="#a86eff">Black Hole</button>
+      </div>
+      <label class="toggle-row" title="Automatically compute a circular orbit around the strongest nearby attractor">
+        <input type="checkbox" id="toggle-auto-orbit" checked />
+        <span>Auto-Orbit on click</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Top-right Live Telemetry & Selected Body Inspector -->
+  <aside class="hud-panel top-right">
+    <div class="telemetry-grid">
+      <div class="stat">
+        <span class="stat-label">Bodies</span>
+        <span class="stat-value" id="stat-bodies">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">FPS</span>
+        <span class="stat-value" id="stat-fps">60</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Solver</span>
+        <span class="stat-value" id="stat-solver">Exact</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Energy</span>
+        <span class="stat-value" id="stat-energy">0</span>
+      </div>
+    </div>
+
+    <div id="inspector" class="inspector hidden">
+      <div class="inspector-header">
+        <div>
+          <div id="insp-name" class="insp-name">Body</div>
+          <div id="insp-class" class="insp-class">Planet</div>
+        </div>
+        <button id="btn-unfollow" class="small-btn" title="Unlock camera">Unlock</button>
+      </div>
+      <div class="inspector-stats">
+        <span>Mass: <strong id="insp-mass">0</strong></span>
+        <span>Speed: <strong id="insp-speed">0</strong></span>
+      </div>
+      <div class="inspector-actions">
+        <button id="btn-delete-body" class="small-btn danger">Delete</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Control Bar -->
+  <footer class="hud-panel bottom-bar">
+    <div class="bar-section">
+      <button id="btn-play" class="primary-btn" title="Play / Pause (Space)">Pause</button>
+      <button id="btn-center" class="icon-btn" title="Reset camera view (C)">Center</button>
+      <button id="btn-audio" class="icon-btn" title="Toggle generative cosmic audio (M)">Sound: Off</button>
+    </div>
+
+    <div class="bar-section sliders">
+      <label class="slider-control">
+        <span>Speed <strong id="val-speed">1.0x</strong></span>
+        <input type="range" id="slider-speed" min="0.1" max="4" step="0.1" value="1" />
+      </label>
+      <label class="slider-control">
+        <span>Gravity <strong id="val-gravity">1.0</strong></span>
+        <input type="range" id="slider-gravity" min="0.1" max="3" step="0.1" value="1" />
+      </label>
+    </div>
+
+    <div class="bar-section toggles">
+      <button id="btn-trails" class="pill-btn active" title="Orbital trails (T)">Trails</button>
+      <button id="btn-grid" class="pill-btn active" title="Spacetime gravity grid (G)">Spacetime</button>
+      <button id="btn-quadtree" class="pill-btn" title="Barnes-Hut quadtree overlay (Q)">Quadtree</button>
+      <button id="btn-collisions" class="pill-btn active" title="Accretion & mergers">Mergers</button>
+      <button id="btn-vectors" class="pill-btn" title="Velocity vectors (V)">Vectors</button>
+    </div>
+  </footer>
+
+  <!-- Subtle bottom-left interaction guide -->
+  <div class="controls-hint">
+    <span><strong>Click</strong> orbit</span>
+    <span><strong>Drag</strong> slingshot</span>
+    <span><strong>Right-drag</strong> pan</span>
+    <span><strong>Scroll</strong> zoom</span>
+    <span><strong>Shift+Click</strong> follow</span>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
